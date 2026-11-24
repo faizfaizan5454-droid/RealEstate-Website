@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inquiries – PrimeEstate Admin</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header"><div class="sidebar-logo"><div class="logo-icon" style="width:36px;height:36px;font-size:1rem">🏛️</div><span class="sidebar-logo-name">PrimeEstate</span><span class="sidebar-badge">Admin</span></div></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html"         class="sidebar-nav-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="manage-properties.html" class="sidebar-nav-item"><i class="fas fa-building"></i> Properties</a>
+      <a href="add-property.html"      class="sidebar-nav-item"><i class="fas fa-plus-circle"></i> Add Property</a>
+      <a href="inquiries.html"         class="sidebar-nav-item active"><i class="fas fa-envelope"></i> Inquiries</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="../index.html"          class="sidebar-nav-item"><i class="fas fa-home"></i> Front Site</a>
+      <a href="#" onclick="confirmLogout()" class="sidebar-nav-item"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <h1 class="topbar-title">Customer Inquiries</h1>
+      <div class="topbar-actions">
+        <select id="filterType" class="form-control" style="width:auto;padding:8px 36px 8px 12px;font-size:0.85rem" onchange="loadInquiriesTable(this.value)">
+          <option value="all">All Types</option>
+          <option value="rent">Rental Inquiries</option>
+          <option value="purchase">Purchase Inquiries</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <!-- Stat row -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px" id="inqStats">
+        <div class="stat-card blue"><div class="stat-card-icon"><i class="fas fa-envelope"></i></div><div class="stat-card-value" id="isTotal">0</div><div class="stat-card-label">Total</div></div>
+        <div class="stat-card orange"><div class="stat-card-icon"><i class="fas fa-clock"></i></div><div class="stat-card-value" id="isPending">0</div><div class="stat-card-label">Pending</div></div>
+        <div class="stat-card gold"><div class="stat-card-icon"><i class="fas fa-home"></i></div><div class="stat-card-value" id="isRent">0</div><div class="stat-card-label">Rental</div></div>
+        <div class="stat-card green"><div class="stat-card-icon"><i class="fas fa-handshake"></i></div><div class="stat-card-value" id="isBuy">0</div><div class="stat-card-label">Purchase</div></div>
+      </div>
+
+      <!-- Demo notice -->
+      <div style="background:rgba(23,162,184,0.08);border:1px solid rgba(23,162,184,0.25);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:20px;font-size:0.85rem;color:#17a2b8">
+        <i class="fas fa-info-circle"></i>
+        <strong>Demo Mode:</strong> Inquiries submitted from property pages are stored in your browser's localStorage. In production, these would be saved to a secure database and emailed to agents automatically.
+      </div>
+
+      <div class="admin-table-wrap">
+        <div class="table-header">
+          <h3 class="table-title">All Inquiries</h3>
+          <div class="table-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search by name or property…" id="inqSearch" oninput="filterInquiries(this.value)">
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Phone</th>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inquiriesTableBody">
+              <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--gray-dark)">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../js/properties.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  requireAdmin();
+  const stats = getStats();
+  document.getElementById('isTotal').textContent   = stats.totalInquiries;
+  document.getElementById('isPending').textContent = stats.pendingInquiries;
+  document.getElementById('isRent').textContent    = stats.rentalInquiries;
+  document.getElementById('isBuy').textContent     = stats.purchaseInquiries;
+  loadInquiriesTable('all');
+});
+
+// Extended inquiries table that shows Actions column
+function loadInquiriesTable(filterType) {
+  const tbody = document.getElementById('inquiriesTableBody');
+  if (!tbody) return;
+
+  let inquiries = getInquiries();
+  if (filterType !== 'all') inquiries = inquiries.filter(i => i.type === filterType);
+
+  if (inquiries.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:60px;color:var(--gray-dark)">
+      <div style="font-size:2rem;margin-bottom:12px">📭</div>
+      No ${filterType === 'all' ? '' : filterType + ' '}inquiries yet.
+      <br><small>Inquiries from your property pages will appear here.</small>
+    </td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = inquiries.map((inq, idx) => {
+    const sc  = {Pending:'pill-pending',Active:'pill-active',Closed:'pill-closed'}[inq.status] || 'pill-pending';
+    const price = inq.type === 'rent' ? formatRent(inq.rentPrice) : formatPKR(inq.salePrice);
+    const dt  = inq.date ? new Date(inq.date).toLocaleDateString('en-PK',{year:'numeric',month:'short',day:'numeric'}) : '—';
+    return `<tr>
+      <td style="font-weight:600;color:var(--navy)">${inq.name || '—'}</td>
+      <td><a href="tel:${inq.phone}" style="color:var(--navy)">${inq.phone || '—'}</a></td>
+      <td>${inq.propertyTitle || '—'}</td>
+      <td><span class="tag ${inq.type === 'rent' ? 'tag-gold' : 'tag-navy'}" style="text-transform:capitalize">${inq.type}</span></td>
+      <td>${price || '—'}</td>
+      <td>
+        <select class="form-control" style="padding:5px;font-size:0.78rem;width:110px" onchange="updateInquiryStatus('${inq.id}', this.value)">
+          <option ${inq.status==='Pending'?'selected':''}>Pending</option>
+          <option ${inq.status==='Active' ?'selected':''}>Active</option>
+          <option ${inq.status==='Closed' ?'selected':''}>Closed</option>
+        </select>
+      </td>
+      <td>${dt}</td>
+      <td>
+        <div class="table-actions">
+          <a href="tel:${inq.phone}" class="table-btn table-btn-view" title="Call"><i class="fas fa-phone"></i></a>
+          <a href="https://wa.me/${(inq.phone||'').replace(/\D/g,'')}" target="_blank" class="table-btn" style="background:rgba(37,211,102,0.1);color:#128C7E" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <button class="table-btn table-btn-delete" onclick="deleteInquiry('${inq.id}')" title="Delete"><i class="fas fa-trash"></i></button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function updateInquiryStatus(id, status) {
+  const inqs = getInquiries().map(i => i.id === id ? {...i, status} : i);
+  localStorage.setItem('pe_inquiries', JSON.stringify(inqs));
+  showToast('Status updated.', 'success');
+}
+
+function deleteInquiry(id) {
+  if (!confirm('Delete this inquiry?')) return;
+  const inqs = getInquiries().filter(i => i.id !== id);
+  localStorage.setItem('pe_inquiries', JSON.stringify(inqs));
+  showToast('Inquiry deleted.', 'success');
+  loadInquiriesTable(document.getElementById('filterType').value);
+}
+
+function filterInquiries(q) {
+  const rows = document.querySelectorAll('#inquiriesTableBody tr');
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+  });
+}
+
+function confirmLogout() { if(confirm('Sign out?')){ localStorage.removeItem('pe_session'); window.location.href='../login.html'; } }
+</script>
+</body>
+</html>

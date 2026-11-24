@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties for Sale – PrimeEstate Peshawar</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<nav class="navbar solid" id="mainNavbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><div class="logo-icon">🏛️</div><div class="logo-text"><span class="logo-name">PrimeEstate</span><span class="logo-tagline">Peshawar, Pakistan</span></div></a>
+    <nav class="navbar-nav">
+      <a href="index.html"       class="nav-link">Home</a>
+      <a href="about.html"       class="nav-link">About</a>
+      <a href="properties.html"  class="nav-link">Properties</a>
+      <a href="rent.html"        class="nav-link">For Rent</a>
+      <a href="sale.html"        class="nav-link active">For Sale</a>
+      <a href="agents.html"      class="nav-link">Agents</a>
+      <a href="contact.html"     class="nav-link">Contact</a>
+    </nav>
+    <div class="navbar-actions">
+      <span class="nav-phone"><i class="fas fa-phone"></i> +92 91 555 0000</span>
+      <span id="authNavItem"><a href="login.html" class="btn btn-sm btn-primary"><i class="fas fa-sign-in-alt"></i> Sign In</a></span>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <button id="mobileClose" style="position:absolute;top:28px;right:28px;font-size:1.8rem;color:white;background:none;border:none;cursor:pointer"><i class="fas fa-times"></i></button>
+  <a href="index.html"      class="nav-link">Home</a><a href="properties.html" class="nav-link">All Properties</a><a href="rent.html" class="nav-link">For Rent</a><a href="sale.html" class="nav-link">For Sale</a><a href="contact.html" class="nav-link">Contact</a>
+</div>
+
+<section class="page-hero" style="background:linear-gradient(135deg,var(--gold-dark) 0%,#8a6f28 50%,#5a4a1a 100%)">
+  <div class="container page-hero-content">
+    <span class="section-label" style="margin-bottom:12px">Investment Opportunities</span>
+    <h1 class="page-hero-title">Properties for Sale</h1>
+    <p class="page-hero-subtitle">Premium properties available for purchase in Peshawar's most sought-after locations.</p>
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span>For Sale</span></div>
+  </div>
+</section>
+
+<!-- Filter Bar -->
+<div style="background:var(--white);border-bottom:1px solid var(--gray-light);padding:16px 0">
+  <div class="container">
+    <form id="filterForm" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <input type="hidden" name="purpose" value="sale">
+      <select name="location" class="form-control" style="width:auto;padding:10px 36px 10px 14px">
+        <option value="all">All Areas</option>
+        <option value="Hayatabad">Hayatabad</option>
+        <option value="University Road">University Road</option>
+        <option value="Saddar">Saddar</option>
+        <option value="DHA Peshawar">DHA Peshawar</option>
+      </select>
+      <select name="type" class="form-control" style="width:auto;padding:10px 36px 10px 14px">
+        <option value="all">All Types</option>
+        <option value="House">House</option>
+        <option value="Apartment">Apartment</option>
+        <option value="Residential Plot">Plot</option>
+        <option value="Commercial Property">Commercial</option>
+      </select>
+      <select name="bedrooms" class="form-control" style="width:auto;padding:10px 36px 10px 14px">
+        <option value="all">Any Bedrooms</option>
+        <option value="1">1 Bed</option>
+        <option value="2">2 Beds</option>
+        <option value="3">3 Beds</option>
+        <option value="4">4+ Beds</option>
+      </select>
+      <input type="number" name="maxPrice" placeholder="Max Price (PKR)" class="form-control" style="width:180px;padding:10px 14px">
+      <input type="hidden" name="query" id="queryField">
+      <button type="button" class="btn btn-primary btn-sm" onclick="applyFilters()">
+        <i class="fas fa-search"></i> Filter
+      </button>
+      <button type="button" class="btn btn-sm" style="background:var(--off-white);color:var(--navy)" onclick="clearAllFilters()">Clear</button>
+    </form>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <!-- Investment value badges -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px">
+      <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:var(--gold-dark);padding:8px 16px;border-radius:50px;font-size:0.82rem;font-weight:600">
+        <i class="fas fa-chart-line"></i> Peshawar's property market grew 18% in 2024
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(40,167,69,0.1);border:1px solid rgba(40,167,69,0.3);color:#28a745;padding:8px 16px;border-radius:50px;font-size:0.82rem;font-weight:600">
+        <i class="fas fa-shield-alt"></i> All listings verified by PrimeEstate
+      </span>
+    </div>
+
+    <div class="listing-header">
+      <div id="resultCount" class="listing-count">Loading…</div>
+      <select id="sortSelect" class="form-control" style="width:auto;padding:8px 36px 8px 12px;font-size:0.85rem">
+        <option value="newest">Newest First</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="popular">Most Viewed</option>
+      </select>
+    </div>
+    <div class="properties-grid" id="propertiesGrid"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+
+<!-- Investment Tips -->
+<section style="background:var(--navy);padding:70px 0">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <span class="section-label" style="color:var(--gold)">Smart Investment</span>
+      <h2 style="color:var(--white);margin-bottom:12px">Why Invest in Peshawar Real Estate?</h2>
+      <div class="divider centered"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px">
+      <div style="text-align:center;padding:28px 20px">
+        <div style="font-size:2.5rem;color:var(--gold);margin-bottom:12px"><i class="fas fa-chart-line"></i></div>
+        <h4 style="color:var(--white);margin-bottom:8px">Consistent Growth</h4>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.88rem">Property values in Hayatabad and DHA have risen consistently over 5 years.</p>
+      </div>
+      <div style="text-align:center;padding:28px 20px">
+        <div style="font-size:2.5rem;color:var(--gold);margin-bottom:12px"><i class="fas fa-university"></i></div>
+        <h4 style="color:var(--white);margin-bottom:8px">Infrastructure Boom</h4>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.88rem">New roads, hospitals, and commercial centers are driving demand across the city.</p>
+      </div>
+      <div style="text-align:center;padding:28px 20px">
+        <div style="font-size:2.5rem;color:var(--gold);margin-bottom:12px"><i class="fas fa-home"></i></div>
+        <h4 style="color:var(--white);margin-bottom:8px">Rental Income</h4>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.88rem">Investors earn 6–10% annual rental yields in prime Peshawar locations.</p>
+      </div>
+      <div style="text-align:center;padding:28px 20px">
+        <div style="font-size:2.5rem;color:var(--gold);margin-bottom:12px"><i class="fas fa-shield-alt"></i></div>
+        <h4 style="color:var(--white);margin-bottom:8px">Safe Investment</h4>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.88rem">Real estate in Pakistan has historically outperformed inflation and savings accounts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div><div class="navbar-logo" style="margin-bottom:16px"><div class="logo-icon">🏛️</div><div class="logo-text"><span class="logo-name" style="color:var(--white)">PrimeEstate</span><span class="logo-tagline">Peshawar, Pakistan</span></div></div><p class="footer-desc">Peshawar's most trusted real estate platform.</p></div><div><h4 class="footer-heading">Quick Links</h4><ul class="footer-links"><li><a href="index.html" class="footer-link"><i class="fas fa-chevron-right"></i> Home</a></li><li><a href="properties.html" class="footer-link"><i class="fas fa-chevron-right"></i> All Properties</a></li><li><a href="rent.html" class="footer-link"><i class="fas fa-chevron-right"></i> For Rent</a></li><li><a href="contact.html" class="footer-link"><i class="fas fa-chevron-right"></i> Contact</a></li></ul></div><div><h4 class="footer-heading">Contact</h4><div class="footer-contact-item"><i class="fas fa-phone-alt"></i> +92 91 555 0000</div><div class="footer-contact-item"><i class="fas fa-envelope"></i> info@primeestate.pk</div></div></div><div class="footer-bottom"><p class="footer-copy">&copy; 2024 <span>PrimeEstate</span>. All rights reserved.</p></div></div></footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+<script src="js/properties.js"></script><script src="js/script.js"></script><script src="js/search.js"></script><script src="js/auth.js"></script>
+</body>
+</html>

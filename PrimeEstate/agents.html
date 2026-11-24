@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Agents – PrimeEstate Peshawar</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<nav class="navbar solid" id="mainNavbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><div class="logo-icon">🏛️</div><div class="logo-text"><span class="logo-name">PrimeEstate</span><span class="logo-tagline">Peshawar, Pakistan</span></div></a>
+    <nav class="navbar-nav">
+      <a href="index.html"       class="nav-link">Home</a>
+      <a href="about.html"       class="nav-link">About</a>
+      <a href="properties.html"  class="nav-link">Properties</a>
+      <a href="agents.html"      class="nav-link active">Agents</a>
+      <a href="services.html"    class="nav-link">Services</a>
+      <a href="contact.html"     class="nav-link">Contact</a>
+    </nav>
+    <div class="navbar-actions">
+      <span class="nav-phone"><i class="fas fa-phone"></i> +92 91 555 0000</span>
+      <span id="authNavItem"><a href="login.html" class="btn btn-sm btn-primary"><i class="fas fa-sign-in-alt"></i> Sign In</a></span>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <button id="mobileClose" style="position:absolute;top:28px;right:28px;font-size:1.8rem;color:white;background:none;border:none;cursor:pointer"><i class="fas fa-times"></i></button>
+  <a href="index.html"      class="nav-link">Home</a><a href="properties.html" class="nav-link">Properties</a><a href="agents.html" class="nav-link">Agents</a><a href="contact.html" class="nav-link">Contact</a>
+</div>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <span class="section-label" style="margin-bottom:12px">The Team</span>
+    <h1 class="page-hero-title">Meet Our Expert Agents</h1>
+    <p class="page-hero-subtitle">Experienced real estate professionals dedicated to finding you the perfect property.</p>
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span>Agents</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="agents-grid" id="agentsDetailGrid"></div>
+  </div>
+</section>
+
+<!-- Join the Team CTA -->
+<section style="background:var(--off-white);padding:70px 0">
+  <div class="container text-center">
+    <span class="section-label">Career Opportunity</span>
+    <h2 style="color:var(--navy);margin-bottom:12px">Join the PrimeEstate Team</h2>
+    <div class="divider centered"></div>
+    <p style="color:var(--text-light);max-width:520px;margin:0 auto 32px">Are you a licensed real estate professional in Peshawar? We're growing and looking for talented agents to join our team.</p>
+    <a href="contact.html" class="btn btn-primary btn-lg"><i class="fas fa-briefcase"></i> Apply Now</a>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div><div class="navbar-logo" style="margin-bottom:16px"><div class="logo-icon">🏛️</div><div class="logo-text"><span class="logo-name" style="color:var(--white)">PrimeEstate</span><span class="logo-tagline">Peshawar, Pakistan</span></div></div><p class="footer-desc">Peshawar's most trusted real estate platform.</p></div><div><h4 class="footer-heading">Quick Links</h4><ul class="footer-links"><li><a href="index.html" class="footer-link"><i class="fas fa-chevron-right"></i> Home</a></li><li><a href="properties.html" class="footer-link"><i class="fas fa-chevron-right"></i> Properties</a></li><li><a href="services.html" class="footer-link"><i class="fas fa-chevron-right"></i> Services</a></li><li><a href="contact.html" class="footer-link"><i class="fas fa-chevron-right"></i> Contact</a></li></ul></div><div><h4 class="footer-heading">Contact</h4><div class="footer-contact-item"><i class="fas fa-phone-alt"></i> +92 91 555 0000</div><div class="footer-contact-item"><i class="fas fa-envelope"></i> info@primeestate.pk</div></div></div><div class="footer-bottom"><p class="footer-copy">&copy; 2024 <span>PrimeEstate</span>. All rights reserved.</p></div></div></footer>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+
+<script src="js/properties.js"></script>
+<script src="js/script.js"></script>
+<script src="js/auth.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const agents = getAgents();
+  const grid = document.getElementById('agentsDetailGrid');
+  if (!grid) return;
+
+  grid.innerHTML = agents.map(agent => `
+    <div class="agent-card">
+      <div class="agent-image-wrap" style="height:300px">
+        <img src="${agent.image}" alt="${agent.name}" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80'">
+        <div class="agent-overlay">
+          <div class="agent-socials">
+            <a href="tel:${agent.phone}" class="agent-social"><i class="fas fa-phone"></i></a>
+            <a href="https://wa.me/${agent.whatsapp}" target="_blank" class="agent-social"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:${agent.email}" class="agent-social"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="agent-info">
+        <h3 class="agent-name">${agent.name}</h3>
+        <div class="agent-role">${agent.role}</div>
+        <p style="font-size:0.83rem;color:var(--text-light);margin:8px 0 12px;line-height:1.6">${agent.bio}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;font-size:0.8rem">
+          <div style="background:var(--off-white);border-radius:var(--radius-sm);padding:8px;text-align:center">
+            <div style="font-weight:700;color:var(--navy);font-size:1rem">${agent.dealsCount}+</div>
+            <div style="color:var(--gray-dark)">Deals Closed</div>
+          </div>
+          <div style="background:var(--off-white);border-radius:var(--radius-sm);padding:8px;text-align:center">
+            <div style="font-weight:700;color:var(--gold);font-size:1rem">${agent.rating} ⭐</div>
+            <div style="color:var(--gray-dark)">Rating</div>
+          </div>
+        </div>
+        <div class="agent-phone"><i class="fas fa-phone" style="color:var(--gold);font-size:0.75rem;margin-right:4px"></i> ${agent.phone}</div>
+        <div class="agent-properties" style="margin-bottom:14px">${agent.speciality} · ${agent.experience} Exp.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <a href="tel:${agent.phone}" class="btn btn-secondary btn-sm" style="justify-content:center"><i class="fas fa-phone"></i> Call</a>
+          <a href="https://wa.me/${agent.whatsapp}" target="_blank" class="btn btn-whatsapp btn-sm" style="justify-content:center"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+});
+</script>
+</body>
+</html>

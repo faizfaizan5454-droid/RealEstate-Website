@@ -1,0 +1,140 @@
+/* ============================================================
+   PrimeEstate – Responsive Stylesheet
+   Handles all breakpoints for a mobile-first experience
+   ============================================================ */
+
+/* ── Tablet: 1024px ── */
+@media (max-width: 1024px) {
+  :root { --container: 960px; }
+
+  .navbar-nav { gap: 2px; }
+  .nav-link { padding: 8px 10px; font-size: 0.84rem; }
+
+  .hero-title { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+
+  .properties-layout { grid-template-columns: 240px 1fr; gap: 24px; }
+
+  .detail-layout { grid-template-columns: 1fr 320px; }
+}
+
+/* ── Tablet / Small Desktop: 900px ── */
+@media (max-width: 900px) {
+  .search-fields { grid-template-columns: 1fr 1fr; }
+
+  .detail-layout { grid-template-columns: 1fr; }
+  .detail-sidebar-card { position: static; }
+
+  .gallery-main { height: 340px; }
+}
+
+/* ── Mobile Landscape / Large Phone: 768px ── */
+@media (max-width: 768px) {
+  /* Nav */
+  .navbar-nav, .navbar-actions .btn { display: none; }
+  .navbar-actions .nav-phone { display: none; }
+  .hamburger { display: flex; }
+
+  /* Hero */
+  .hero-content { padding: 110px 20px 70px; }
+  .hero-buttons { flex-direction: column; align-items: flex-start; }
+  .hero-stats { gap: 28px; }
+  .hero-stat-number { font-size: 1.8rem; }
+
+  /* Search */
+  .search-section { margin-top: -30px; }
+  .search-box { padding: 24px 20px; }
+  .search-fields { grid-template-columns: 1fr; }
+  .search-tabs { width: 100%; }
+  .search-tab { flex: 1; text-align: center; }
+
+  /* Properties */
+  .properties-layout { grid-template-columns: 1fr; }
+  .filter-sidebar { position: static; display: none; }
+  .filter-sidebar.mobile-open { display: block; }
+
+  .properties-grid { grid-template-columns: 1fr; }
+
+  /* Gallery */
+  .gallery-main { height: 260px; }
+  .gallery-thumbs { grid-template-columns: repeat(4, 1fr); }
+  .gallery-thumb { height: 70px; }
+
+  /* Agents */
+  .agents-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  /* Contact */
+  .form-row { grid-template-columns: 1fr; }
+
+  /* Stats */
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+
+  /* Detail amenities */
+  .detail-amenities { grid-template-columns: 1fr 1fr; }
+
+  /* Sections */
+  .section { padding: 65px 0; }
+}
+
+/* ── Mobile Portrait: 480px ── */
+@media (max-width: 480px) {
+  h2 { font-size: 1.5rem; }
+
+  .btn-lg { padding: 14px 28px; font-size: 0.9rem; }
+
+  .hero-title { font-size: 1.9rem; }
+  .hero-stats { flex-wrap: wrap; gap: 20px; }
+
+  .agents-grid { grid-template-columns: 1fr; }
+
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-number { font-size: 2.4rem; }
+
+  .features-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+
+  .search-box { border-radius: var(--radius-md); }
+
+  .gallery-thumbs { grid-template-columns: repeat(4, 1fr); }
+  .gallery-thumb { height: 58px; }
+
+  .detail-amenities { grid-template-columns: 1fr; }
+
+  .inquiry-type-toggle { grid-template-columns: 1fr; }
+
+  .properties-grid { grid-template-columns: 1fr; }
+
+  .footer-legal { flex-wrap: wrap; justify-content: center; }
+
+  .modal-box { padding: 28px 20px; }
+
+  .cta-section .hero-buttons { flex-direction: column; }
+
+  .page-hero { padding: 110px 0 60px; }
+
+  .section { padding: 50px 0; }
+  .section-sm { padding: 40px 0; }
+}
+
+/* ── Very Small: 360px ── */
+@media (max-width: 360px) {
+  .hero-title { font-size: 1.65rem; }
+  .search-tabs { flex-direction: column; }
+  .search-tab { text-align: center; }
+  .hero-badge { font-size: 0.7rem; }
+}
+
+/* ── Print ── */
+@media print {
+  .navbar, .footer, .scroll-top, .toast-container { display: none !important; }
+  .hero { min-height: auto; padding: 20px 0; }
+  body { background: white; color: black; }
+}

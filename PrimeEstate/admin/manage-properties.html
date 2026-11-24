@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Properties – PrimeEstate Admin</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header"><div class="sidebar-logo"><div class="logo-icon" style="width:36px;height:36px;font-size:1rem">🏛️</div><span class="sidebar-logo-name">PrimeEstate</span><span class="sidebar-badge">Admin</span></div></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html"         class="sidebar-nav-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="manage-properties.html" class="sidebar-nav-item active"><i class="fas fa-building"></i> Properties</a>
+      <a href="add-property.html"      class="sidebar-nav-item"><i class="fas fa-plus-circle"></i> Add Property</a>
+      <a href="inquiries.html"         class="sidebar-nav-item"><i class="fas fa-envelope"></i> Inquiries</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="../index.html"          class="sidebar-nav-item"><i class="fas fa-home"></i> Front Site</a>
+      <a href="#" onclick="confirmLogout()" class="sidebar-nav-item"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button onclick="toggleSidebar()" style="background:none;border:none;font-size:1.3rem;color:var(--navy);cursor:pointer;display:none" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+        <h1 class="topbar-title">Manage Properties</h1>
+      </div>
+      <div class="topbar-actions">
+        <a href="add-property.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add Property</a>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- Filter Bar -->
+      <div style="background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:20px 24px;margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <select id="filterStatus" class="form-control" style="width:auto;padding:9px 36px 9px 14px" onchange="loadPropertiesTable()">
+          <option value="all">All Statuses</option>
+          <option value="Available">Available</option>
+          <option value="Rented">Rented</option>
+          <option value="Sold">Sold</option>
+        </select>
+        <select id="filterType" class="form-control" style="width:auto;padding:9px 36px 9px 14px" onchange="loadPropertiesTable()">
+          <option value="all">All Types</option>
+          <option value="Flat">Flat</option>
+          <option value="Apartment">Apartment</option>
+          <option value="House">House</option>
+          <option value="Studio">Studio</option>
+          <option value="Residential Plot">Plot</option>
+          <option value="Commercial Property">Commercial</option>
+        </select>
+        <div class="table-search" style="flex:1;min-width:200px">
+          <i class="fas fa-search"></i>
+          <input type="text" id="tableSearch" placeholder="Search by title, location, type…">
+        </div>
+        <span id="tableCount" style="font-size:0.88rem;color:var(--gray-dark);white-space:nowrap"></span>
+      </div>
+
+      <!-- Table -->
+      <div class="admin-table-wrap">
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:50px"></th>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Monthly Rent</th>
+                <th>Sale Price</th>
+                <th>Status</th>
+                <th>Change Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="propertiesTableBody">
+              <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--gray-dark)">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../js/properties.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+<script>
+// Override loadPropertiesTable to also apply type/status filters from selects
+const _base = loadPropertiesTable;
+function loadPropertiesTable(query) {
+  const status = document.getElementById('filterStatus')?.value || 'all';
+  const type   = document.getElementById('filterType')?.value   || 'all';
+  const q      = query !== undefined ? query : (document.getElementById('tableSearch')?.value || '');
+
+  const tbody = document.getElementById('propertiesTableBody');
+  if (!tbody) return;
+
+  let properties = getProperties();
+  if (status !== 'all') properties = properties.filter(p => p.status === status);
+  if (type   !== 'all') properties = properties.filter(p => p.type   === type);
+  if (q) {
+    const lq = q.toLowerCase();
+    properties = properties.filter(p => p.title.toLowerCase().includes(lq) || p.location.toLowerCase().includes(lq));
+  }
+
+  const count = document.getElementById('tableCount');
+  if (count) count.textContent = `${properties.length} propert${properties.length === 1 ? 'y' : 'ies'}`;
+
+  if (properties.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--gray-dark)">No properties match the selected filters.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = properties.map(p => {
+    const sc = {Available:'pill-available',Rented:'pill-rented',Sold:'pill-sold'}[p.status] || '';
+    return `<tr>
+      <td><img src="${p.images[0]}" class="table-img" onerror="this.src='https://images.unsplash.com/photo-1486325212027-8081e485255e?w=200&q=60'"></td>
+      <td><div style="font-weight:600;color:var(--navy);font-size:0.9rem">${p.title}</div><div style="font-size:0.78rem;color:var(--gray-dark)">${p.location}</div></td>
+      <td>${p.type}</td>
+      <td>${p.rentPrice ? formatRent(p.rentPrice) : '—'}</td>
+      <td>${p.salePrice ? formatPKR(p.salePrice) : '—'}</td>
+      <td><span class="status-pill ${sc}">${p.status}</span></td>
+      <td>
+        <select class="form-control" style="padding:6px;font-size:0.8rem;width:130px" onchange="quickStatusChange('${p.id}', this.value)">
+          <option ${p.status==='Available'?'selected':''}>Available</option>
+          <option ${p.status==='Rented'   ?'selected':''}>Rented</option>
+          <option ${p.status==='Sold'     ?'selected':''}>Sold</option>
+        </select>
+      </td>
+      <td>
+        <div class="table-actions">
+          <a href="../property-details.html?id=${p.id}" target="_blank" class="table-btn table-btn-view"><i class="fas fa-eye"></i></a>
+          <a href="add-property.html?edit=${p.id}" class="table-btn table-btn-edit"><i class="fas fa-edit"></i></a>
+          <button class="table-btn table-btn-delete" onclick="confirmDelete('${p.id}')"><i class="fas fa-trash"></i></button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', loadPropertiesTable);
+if (window.innerWidth <= 768) document.getElementById('sidebarToggle').style.display = 'block';
+function toggleSidebar() { document.getElementById('adminSidebar').classList.toggle('mobile-open'); }
+function confirmLogout() { if(confirm('Sign out?')) { localStorage.removeItem('pe_session'); window.location.href='../login.html'; } }
+</script>
+</body>
+</html>

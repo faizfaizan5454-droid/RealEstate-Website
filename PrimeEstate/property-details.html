@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details – PrimeEstate Peshawar</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar solid" id="mainNavbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <div class="logo-icon">🏛️</div>
+      <div class="logo-text"><span class="logo-name">PrimeEstate</span><span class="logo-tagline">Peshawar, Pakistan</span></div>
+    </a>
+    <nav class="navbar-nav">
+      <a href="index.html"       class="nav-link">Home</a>
+      <a href="about.html"       class="nav-link">About</a>
+      <a href="properties.html"  class="nav-link active">Properties</a>
+      <a href="agents.html"      class="nav-link">Agents</a>
+      <a href="services.html"    class="nav-link">Services</a>
+      <a href="contact.html"     class="nav-link">Contact</a>
+    </nav>
+    <div class="navbar-actions">
+      <span class="nav-phone"><i class="fas fa-phone"></i> +92 91 555 0000</span>
+      <span id="authNavItem"><a href="login.html" class="btn btn-sm btn-primary"><i class="fas fa-sign-in-alt"></i> Sign In</a></span>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <button id="mobileClose" style="position:absolute;top:28px;right:28px;font-size:1.8rem;color:white;background:none;border:none;cursor:pointer"><i class="fas fa-times"></i></button>
+  <a href="index.html"      class="nav-link">Home</a>
+  <a href="properties.html" class="nav-link">Properties</a>
+  <a href="rent.html"       class="nav-link">For Rent</a>
+  <a href="sale.html"       class="nav-link">For Sale</a>
+  <a href="contact.html"    class="nav-link">Contact</a>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero" style="padding:120px 0 50px">
+  <div class="container page-hero-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="properties.html">Properties</a>
+      <span class="breadcrumb-sep">/</span>
+      <span id="breadcrumbTitle">Property Details</span>
+    </div>
+  </div>
+</section>
+
+<!-- Property Details -->
+<section class="section-sm">
+  <div class="container">
+    <div id="detailContent">
+      <!-- Loaded by JS -->
+      <div style="text-align:center;padding:80px 20px;color:var(--gray-dark)">
+        <div class="spinner" style="width:40px;height:40px;border-width:3px;margin:0 auto 16px"></div>
+        Loading property details…
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Similar Properties -->
+<section class="section-sm" style="background:var(--off-white)">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">More Options</span>
+      <h2 class="section-title">Similar Properties</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="properties-grid" id="similarGrid"></div>
+  </div>
+</section>
+
+<!-- Inquiry Modal -->
+<div class="modal-overlay" id="inquiryModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="modal-title" id="inquiryModalTitle">Property Inquiry</h3>
+      <i class="fas fa-times modal-close" data-close-modal></i>
+    </div>
+    <form id="inquiryForm">
+      <!-- Type Toggle -->
+      <div class="inquiry-type-toggle" id="inquiryTypeToggle" style="margin-bottom:20px">
+        <button type="button" class="type-btn active" data-type="rent" onclick="switchInquiryType('rent',this)">
+          <i class="fas fa-home"></i> I Want to Rent
+        </button>
+        <button type="button" class="type-btn" data-type="purchase" onclick="switchInquiryType('purchase',this)">
+          <i class="fas fa-handshake"></i> I Want to Buy
+        </button>
+      </div>
+
+      <input type="hidden" name="type" id="inquiryType" value="rent">
+      <input type="hidden" name="propertyId" id="inquiryPropertyId">
+      <input type="hidden" name="propertyTitle" id="inquiryPropertyTitle">
+      <input type="hidden" name="rentPrice" id="inquiryRentPrice">
+      <input type="hidden" name="salePrice" id="inquirySalePrice">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Name *</label>
+          <input class="form-control" type="text" name="name" placeholder="Ahmed Khan" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input class="form-control" type="tel" name="phone" placeholder="+92 300 1234567" required>
+        </div>
+      </div>
+
+      <div class="form-group" id="rentDateGroup">
+        <label class="form-label">Preferred Move-in Date *</label>
+        <input class="form-control" type="date" name="moveInDate">
+      </div>
+
+      <div class="form-group" id="purchaseMsgGroup" style="display:none">
+        <label class="form-label">Additional Notes</label>
+        <textarea class="form-control" name="message" rows="3" placeholder="Any specific requirements or questions…"></textarea>
+      </div>
+
+      <!-- Price display (read-only) -->
+      <div id="inquiryPriceDisplay" style="background:var(--off-white);border-radius:var(--radius-sm);padding:14px;margin-bottom:20px;font-size:0.9rem">
+        <!-- Updated by JS -->
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        <i class="fas fa-paper-plane"></i> Submit Inquiry
+      </button>
+      <p style="font-size:0.75rem;color:var(--gray-dark);text-align:center;margin-top:12px">
+        Our agent will contact you within 2 hours.
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- Footer (compact) -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="navbar-logo" style="margin-bottom:16px">
+          <div class="logo-icon">🏛️</div>
+          <div class="logo-text"><span class="logo-name" style="color:var(--white)">PrimeEstate</span><span class="logo-tagline">Peshawar, Pakistan</span></div>
+        </div>
+        <p class="footer-desc">Peshawar's most trusted real estate platform.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"      class="footer-link"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="properties.html" class="footer-link"><i class="fas fa-chevron-right"></i> All Properties</a></li>
+          <li><a href="rent.html"       class="footer-link"><i class="fas fa-chevron-right"></i> For Rent</a></li>
+          <li><a href="sale.html"       class="footer-link"><i class="fas fa-chevron-right"></i> For Sale</a></li>
+          <li><a href="contact.html"    class="footer-link"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Contact</h4>
+        <div class="footer-contact-item"><i class="fas fa-phone-alt"></i> +92 91 555 0000</div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i> info@primeestate.pk</div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Phase 5, Hayatabad, Peshawar</div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Office Hours</h4>
+        <div class="footer-contact-item"><i class="fas fa-clock"></i> Mon–Sat: 9:00 AM – 7:00 PM</div>
+        <div class="footer-contact-item"><i class="fas fa-calendar"></i> Sunday: Closed</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2024 <span>PrimeEstate</span>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+
+<script src="js/properties.js"></script>
+<script src="js/script.js"></script>
+<script src="js/auth.js"></script>
+<script>
+/**
+ * Property Details Page Logic
+ */
+let currentProperty = null;
+let currentImageIdx = 0;
+
+document.addEventListener('DOMContentLoaded', function() {
+  const id = getParam('id');
+  if (!id) { showNotFound(); return; }
+
+  currentProperty = getPropertyById(id);
+  if (!currentProperty) { showNotFound(); return; }
+
+  // Increase view count
+  updateProperty(id, { views: (currentProperty.views || 0) + 1 });
+
+  renderPropertyDetail(currentProperty);
+  renderSimilarProperties(currentProperty);
+  setupInquiryForm(currentProperty);
+});
+
+function showNotFound() {
+  document.getElementById('detailContent').innerHTML = `
+    <div class="empty-state">
+      <div class="empty-icon"><i class="fas fa-home"></i></div>
+      <h3 class="empty-title">Property Not Found</h3>
+      <p class="empty-text">The property you're looking for doesn't exist or has been removed.</p>
+      <a href="properties.html" class="btn btn-primary">Browse All Properties</a>
+    </div>
+  `;
+}
+
+function renderPropertyDetail(p) {
+  const agent = getAgentById(p.agentId);
+  const statusClass = { Available:'badge-available', Rented:'badge-rented', Sold:'badge-sold' }[p.status] || '';
+  const isUnavailable = p.status !== 'Available';
+
+  // Update breadcrumb
+  document.getElementById('breadcrumbTitle').textContent = p.title;
+  document.title = p.title + ' – PrimeEstate';
+
+  const bedroomLabel = p.bedrooms === 0 ? 'Studio' : `${p.bedrooms} Bedroom${p.bedrooms > 1 ? 's' : ''}`;
+
+  const html = `
+    <div class="detail-layout">
+
+      <!-- ── Left Column ── -->
+      <div>
+        <!-- Gallery -->
+        <div class="detail-gallery">
+          <div class="gallery-main" id="galleryMain">
+            <img src="${p.images[0]}" alt="${p.title}" id="mainImage"
+                 onerror="this.src='https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80'">
+          </div>
+          <div class="gallery-thumbs">
+            ${p.images.map((img, i) => `
+              <div class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="switchImage(${i}, '${img}', this)">
+                <img src="${img}" alt="Photo ${i+1}" loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&q=80'">
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Title & Status -->
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+          <div>
+            <h1 style="font-family:var(--font-heading);font-size:1.8rem;color:var(--navy);margin-bottom:6px">${p.title}</h1>
+            <div class="card-location" style="font-size:0.95rem">
+              <i class="fas fa-map-marker-alt"></i> ${p.address}
+            </div>
+          </div>
+          <span class="card-badge ${statusClass}" style="position:static;font-size:0.9rem;padding:8px 18px;border-radius:50px">${p.status}</span>
+        </div>
+
+        <!-- Tags -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px">
+          <span class="tag tag-navy">${p.type}</span>
+          <span class="tag tag-gold">${p.location}</span>
+          ${p.purpose !== 'rent' && p.salePrice ? '<span class="tag tag-gold">For Sale</span>' : ''}
+          ${p.purpose !== 'sale' && p.rentPrice ? '<span class="tag" style="background:rgba(23,162,184,0.1);color:#17a2b8">For Rent</span>' : ''}
+        </div>
+
+        <!-- Property Overview -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:28px">
+          ${p.bedrooms !== undefined ? `<div class="amenity-item"><i class="fas fa-bed"></i> ${bedroomLabel}</div>` : ''}
+          ${p.bathrooms ? `<div class="amenity-item"><i class="fas fa-bath"></i> ${p.bathrooms} Bathroom${p.bathrooms > 1 ? 's' : ''}</div>` : ''}
+          ${p.size ? `<div class="amenity-item"><i class="fas fa-ruler-combined"></i> ${p.size}</div>` : ''}
+          ${p.floor ? `<div class="amenity-item"><i class="fas fa-layer-group"></i> ${p.floor}</div>` : ''}
+          <div class="amenity-item"><i class="fas fa-eye"></i> ${p.views || 1} Views</div>
+          <div class="amenity-item"><i class="fas fa-calendar"></i> Added ${formatCardDate(p.addedDate)}</div>
+        </div>
+
+        <!-- Description -->
+        <div style="margin-bottom:28px">
+          <h3 style="font-family:var(--font-heading);font-size:1.2rem;color:var(--navy);margin-bottom:12px">About This Property</h3>
+          <p style="color:var(--text-light);line-height:1.9">${p.description}</p>
+        </div>
+
+        <!-- Amenities -->
+        ${p.amenities && p.amenities.length ? `
+        <div style="margin-bottom:28px">
+          <h3 style="font-family:var(--font-heading);font-size:1.2rem;color:var(--navy);margin-bottom:12px">Features & Amenities</h3>
+          <div class="detail-amenities">
+            ${p.amenities.map(am => `<div class="amenity-item"><i class="fas fa-check-circle"></i> ${am}</div>`).join('')}
+          </div>
+        </div>` : ''}
+
+        <!-- Pricing (shown below on mobile, only here on desktop as reference) -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px">
+          ${p.rentPrice ? `
+          <div style="background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:var(--radius-md);padding:24px;color:var(--white)">
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Monthly Rent</div>
+            <div style="font-family:var(--font-heading);font-size:1.6rem;color:var(--gold);font-weight:700">${formatPKR(p.rentPrice)}</div>
+            <div style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:2px">per month</div>
+          </div>` : ''}
+          ${p.salePrice ? `
+          <div style="background:linear-gradient(135deg,var(--gold-dark),var(--gold));border-radius:var(--radius-md);padding:24px">
+            <div style="font-size:0.75rem;color:rgba(13,27,42,0.6);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Purchase Price</div>
+            <div style="font-family:var(--font-heading);font-size:1.6rem;color:var(--navy);font-weight:700">${formatPKR(p.salePrice)}</div>
+            <div style="font-size:0.8rem;color:rgba(13,27,42,0.5);margin-top:2px">total price</div>
+          </div>` : ''}
+        </div>
+
+      </div>
+
+      <!-- ── Right Sidebar ── -->
+      <div>
+        <!-- Price Sidebar Card -->
+        <div class="detail-sidebar-card" style="margin-bottom:20px">
+          <div class="sidebar-price-header">
+            <div class="sidebar-price-label">Starting From</div>
+            <div class="sidebar-price-value">${p.rentPrice ? formatPKR(p.rentPrice) : formatPKR(p.salePrice)}</div>
+            <div class="sidebar-price-sub">${p.rentPrice ? 'per month' : 'purchase price'}</div>
+          </div>
+          <div class="sidebar-price-body">
+            ${p.rentPrice ? `<div class="price-row"><span class="price-row-label"><i class="fas fa-home" style="color:var(--gold);margin-right:6px"></i>Monthly Rent</span><span class="price-row-value">${formatPKR(p.rentPrice)}</span></div>` : ''}
+            ${p.salePrice ? `<div class="price-row"><span class="price-row-label"><i class="fas fa-tag" style="color:var(--gold);margin-right:6px"></i>Purchase Price</span><span class="price-row-value">${formatPKR(p.salePrice)}</span></div>` : ''}
+            <div class="price-row"><span class="price-row-label"><i class="fas fa-circle" style="color:${p.status==='Available'?'#28a745':p.status==='Rented'?'#ffc107':'#dc3545'};margin-right:6px"></i>Status</span><span class="price-row-value">${p.status}</span></div>
+            <div class="price-row"><span class="price-row-label"><i class="fas fa-ruler-combined" style="color:var(--gold);margin-right:6px"></i>Area</span><span class="price-row-value">${p.size || 'N/A'}</span></div>
+            <div class="price-row"><span class="price-row-label"><i class="fas fa-bed" style="color:var(--gold);margin-right:6px"></i>Bedrooms</span><span class="price-row-value">${bedroomLabel}</span></div>
+            <div class="price-row"><span class="price-row-label"><i class="fas fa-bath" style="color:var(--gold);margin-right:6px"></i>Bathrooms</span><span class="price-row-value">${p.bathrooms || 'N/A'}</span></div>
+
+            ${isUnavailable ? `
+            <div style="background:rgba(220,53,69,0.08);border-radius:var(--radius-sm);padding:12px;margin:16px 0;text-align:center;color:#c82333;font-size:0.85rem">
+              <i class="fas fa-exclamation-circle"></i>
+              This property is currently ${p.status.toLowerCase()}. No new inquiries.
+            </div>` : `
+            <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="openModal('inquiryModal')">
+              <i class="fas fa-paper-plane"></i> Send Inquiry
+            </button>
+            <button class="btn btn-whatsapp btn-block" style="margin-top:10px"
+              onclick="openWhatsApp('${agent ? agent.whatsapp : '923005551234'}', 'Hi, I am interested in: ${encodeURIComponent(p.title)} at ${p.address}. Please provide more information.')">
+              <i class="fab fa-whatsapp"></i> WhatsApp Inquiry
+            </button>`}
+          </div>
+        </div>
+
+        <!-- Agent Card -->
+        ${agent ? `
+        <div style="background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:24px">
+          <h4 style="font-family:var(--font-heading);font-size:1rem;color:var(--navy);margin-bottom:16px">Listed By</h4>
+          <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">
+            <img src="${agent.image}" alt="${agent.name}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)"
+                 onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80'">
+            <div>
+              <div style="font-weight:700;color:var(--navy)">${agent.name}</div>
+              <div style="color:var(--gold);font-size:0.8rem;margin-top:2px">${agent.role}</div>
+              <div style="font-size:0.78rem;color:var(--gray-dark);margin-top:3px">${agent.experience} Experience</div>
+            </div>
+          </div>
+          <div style="display:grid;gap:10px">
+            <a href="tel:${agent.phone}" class="btn btn-secondary btn-sm btn-block"><i class="fas fa-phone"></i> ${agent.phone}</a>
+            <a href="https://wa.me/${agent.whatsapp}" target="_blank" class="btn btn-whatsapp btn-sm btn-block"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="mailto:${agent.email}" class="btn btn-outline btn-sm btn-block"><i class="fas fa-envelope"></i> Email Agent</a>
+          </div>
+        </div>` : ''}
+      </div>
+
+    </div>
+  `;
+
+  document.getElementById('detailContent').innerHTML = html;
+}
+
+/** Switch gallery image */
+function switchImage(idx, src, thumbEl) {
+  document.getElementById('mainImage').src = src;
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  thumbEl.classList.add('active');
+  currentImageIdx = idx;
+}
+
+/** Render similar properties (same type or location) */
+function renderSimilarProperties(p) {
+  const all = getProperties().filter(x => x.id !== p.id && (x.type === p.type || x.location === p.location)).slice(0, 3);
+  renderProperties(all, document.getElementById('similarGrid'));
+}
+
+function formatCardDate(dateStr) {
+  if (!dateStr) return 'Recently';
+  return new Date(dateStr).toLocaleDateString('en-PK', { month:'short', day:'numeric', year:'numeric' });
+}
+
+/** Setup inquiry form */
+function setupInquiryForm(p) {
+  if (!p) return;
+  document.getElementById('inquiryPropertyId').value    = p.id;
+  document.getElementById('inquiryPropertyTitle').value = p.title;
+  document.getElementById('inquiryRentPrice').value     = p.rentPrice || '';
+  document.getElementById('inquirySalePrice').value     = p.salePrice || '';
+  updateInquiryPriceDisplay('rent', p);
+
+  // Hide rent or purchase option if not applicable
+  const typeToggle = document.getElementById('inquiryTypeToggle');
+  if (p.purpose === 'rent') {
+    typeToggle.querySelector('[data-type="purchase"]').style.display = 'none';
+  } else if (p.purpose === 'sale') {
+    typeToggle.querySelector('[data-type="rent"]').style.display = 'none';
+    switchInquiryType('purchase', typeToggle.querySelector('[data-type="purchase"]'));
+  }
+
+  document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validateForm(this)) { showToast('Please fill in all required fields.', 'error'); return; }
+    if (p.status !== 'Available') { showToast('This property is not available.', 'error'); return; }
+
+    const data = Object.fromEntries(new FormData(this));
+    data.type = document.getElementById('inquiryType').value;
+    saveInquiry(data);
+    showToast('Inquiry submitted! Our agent will contact you shortly.', 'success');
+    closeModal('inquiryModal');
+    this.reset();
+  });
+}
+
+function switchInquiryType(type, btn) {
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('inquiryType').value = type;
+  document.getElementById('rentDateGroup').style.display    = type === 'rent'     ? 'block' : 'none';
+  document.getElementById('purchaseMsgGroup').style.display = type === 'purchase' ? 'block' : 'none';
+  updateInquiryPriceDisplay(type, currentProperty);
+}
+
+function updateInquiryPriceDisplay(type, p) {
+  if (!p) return;
+  const display = document.getElementById('inquiryPriceDisplay');
+  if (!display) return;
+  if (type === 'rent' && p.rentPrice) {
+    display.innerHTML = `<strong>Monthly Rent:</strong> <span style="color:var(--navy);font-weight:700">${formatPKR(p.rentPrice)}/month</span>`;
+  } else if (type === 'purchase' && p.salePrice) {
+    display.innerHTML = `<strong>Purchase Price:</strong> <span style="color:var(--gold-dark);font-weight:700">${formatPKR(p.salePrice)}</span>`;
+  } else {
+    display.innerHTML = '';
+  }
+}
+</script>
+</body>
+</html>

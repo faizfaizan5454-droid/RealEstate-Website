@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account – PrimeEstate Peshawar</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .auth-page { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; }
+    .auth-visual { background:linear-gradient(135deg,var(--gold-dark) 0%,#8a6f28 100%); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:60px 40px; }
+    .auth-visual::before { content:''; position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80') center/cover; opacity:0.15; }
+    .auth-visual-content { position:relative; z-index:1; color:white; max-width:400px; }
+    .auth-form-side { display:flex; align-items:center; justify-content:center; padding:60px 40px; background:var(--white); overflow-y:auto; }
+    .auth-box { width:100%; max-width:440px; }
+    @media(max-width:768px) { .auth-page{grid-template-columns:1fr} .auth-visual{display:none} }
+  </style>
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <a href="index.html" class="navbar-logo" style="margin-bottom:36px;display:inline-flex">
+        <div class="logo-icon">🏛️</div>
+        <div class="logo-text"><span class="logo-name">PrimeEstate</span><span class="logo-tagline">Peshawar, Pakistan</span></div>
+      </a>
+      <h2 style="font-family:var(--font-heading);font-size:1.9rem;color:white;margin-bottom:16px">Join PrimeEstate Today</h2>
+      <p style="color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:28px">Create a free account to save properties, submit inquiries, and get the best property deals delivered to your inbox.</p>
+      <div style="background:rgba(255,255,255,0.1);border-radius:var(--radius-md);padding:20px">
+        <div style="font-weight:700;color:white;margin-bottom:12px">Why create an account?</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:0.88rem;color:rgba(255,255,255,0.8)">
+          <div><i class="fas fa-bookmark" style="color:rgba(255,255,255,0.6);margin-right:8px"></i> Save your favourite properties</div>
+          <div><i class="fas fa-bell" style="color:rgba(255,255,255,0.6);margin-right:8px"></i> Get alerts for new listings</div>
+          <div><i class="fas fa-history" style="color:rgba(255,255,255,0.6);margin-right:8px"></i> Track your inquiry history</div>
+          <div><i class="fas fa-headset" style="color:rgba(255,255,255,0.6);margin-right:8px"></i> Priority agent support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-box">
+      <div style="text-align:center;margin-bottom:32px">
+        <h1 style="font-family:var(--font-heading);font-size:1.9rem;color:var(--navy);margin-bottom:6px">Create Account</h1>
+        <p style="color:var(--text-light)">Start your property journey with PrimeEstate.</p>
+      </div>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <div style="position:relative">
+            <i class="fas fa-user" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray-dark)"></i>
+            <input class="form-control" type="text" name="name" placeholder="Ahmed Khan" style="padding-left:40px" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input class="form-control" type="email" name="email" placeholder="ahmed@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number *</label>
+            <input class="form-control" type="tel" name="phone" placeholder="+92 300 1234567" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input class="form-control" type="password" name="password" placeholder="Min. 8 characters" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password *</label>
+            <input class="form-control" type="password" name="confirmPassword" placeholder="Repeat password" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">I'm looking to</label>
+          <select class="form-control" name="intent">
+            <option value="">Select your intent</option>
+            <option>Rent a Property</option>
+            <option>Buy a Property</option>
+            <option>Sell a Property</option>
+            <option>Invest in Real Estate</option>
+          </select>
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-start;gap:8px">
+          <input type="checkbox" id="terms" name="terms" style="accent-color:var(--gold);width:16px;height:16px;margin-top:3px" required>
+          <label for="terms" style="font-size:0.85rem;color:var(--text-light);cursor:pointer;line-height:1.5">
+            I agree to the <a href="#" style="color:var(--gold)">Terms of Service</a> and <a href="#" style="color:var(--gold)">Privacy Policy</a>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-bottom:16px">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <p style="text-align:center;color:var(--text-light);font-size:0.9rem">
+        Already have an account?
+        <a href="login.html" style="color:var(--gold);font-weight:600">Sign In</a>
+      </p>
+      <p style="text-align:center;margin-top:12px"><a href="index.html" style="color:var(--gray-dark);font-size:0.85rem"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/properties.js"></script>
+<script src="js/script.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

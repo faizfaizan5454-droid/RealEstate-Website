@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In – PrimeEstate Peshawar</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .auth-page { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; }
+    .auth-visual { background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:60px 40px; }
+    .auth-visual::before { content:''; position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80') center/cover; opacity:0.15; }
+    .auth-visual-content { position:relative; z-index:1; color:white; max-width:420px; }
+    .auth-form-side { display:flex; align-items:center; justify-content:center; padding:60px 40px; background:var(--white); }
+    .auth-box { width:100%; max-width:420px; }
+    @media(max-width:768px) { .auth-page{grid-template-columns:1fr} .auth-visual{display:none} }
+  </style>
+</head>
+<body>
+<div class="auth-page">
+  <!-- Visual Side -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <a href="index.html" class="navbar-logo" style="margin-bottom:36px;display:inline-flex">
+        <div class="logo-icon">🏛️</div>
+        <div class="logo-text"><span class="logo-name">PrimeEstate</span><span class="logo-tagline">Peshawar, Pakistan</span></div>
+      </a>
+      <h2 style="font-family:var(--font-heading);font-size:2rem;color:white;margin-bottom:16px">Find Your Dream Property in Peshawar</h2>
+      <p style="color:rgba(255,255,255,0.7);line-height:1.8;margin-bottom:32px">Sign in to access your saved properties, track inquiries, and get personalised recommendations.</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:12px;align-items:center;color:rgba(255,255,255,0.8);font-size:0.9rem"><i class="fas fa-check-circle" style="color:var(--gold)"></i> 100+ Verified Properties</div>
+        <div style="display:flex;gap:12px;align-items:center;color:rgba(255,255,255,0.8);font-size:0.9rem"><i class="fas fa-check-circle" style="color:var(--gold)"></i> Individual Pricing on Every Property</div>
+        <div style="display:flex;gap:12px;align-items:center;color:rgba(255,255,255,0.8);font-size:0.9rem"><i class="fas fa-check-circle" style="color:var(--gold)"></i> Expert Agents Ready to Help</div>
+        <div style="display:flex;gap:12px;align-items:center;color:rgba(255,255,255,0.8);font-size:0.9rem"><i class="fas fa-check-circle" style="color:var(--gold)"></i> Rent or Buy — We've Got You</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Side -->
+  <div class="auth-form-side">
+    <div class="auth-box">
+      <div style="text-align:center;margin-bottom:36px">
+        <h1 style="font-family:var(--font-heading);font-size:2rem;color:var(--navy);margin-bottom:6px">Welcome Back</h1>
+        <p style="color:var(--text-light)">Sign in to your PrimeEstate account.</p>
+      </div>
+
+      <!-- Demo credentials note -->
+      <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.3);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:24px;font-size:0.82rem;color:var(--gold-dark)">
+        <strong><i class="fas fa-info-circle"></i> Admin Demo:</strong> Username: <code style="background:rgba(201,168,76,0.15);padding:1px 6px;border-radius:4px">admin</code> / Password: <code style="background:rgba(201,168,76,0.15);padding:1px 6px;border-radius:4px">primeestate2024</code>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Username or Email *</label>
+          <div style="position:relative">
+            <i class="fas fa-user" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray-dark)"></i>
+            <input class="form-control" type="text" name="username" placeholder="admin or email@example.com"
+              style="padding-left:40px" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="display:flex;justify-content:space-between">
+            Password *
+            <a href="#" style="color:var(--gold);font-size:0.78rem;font-weight:400">Forgot Password?</a>
+          </label>
+          <div style="position:relative">
+            <i class="fas fa-lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray-dark)"></i>
+            <input class="form-control" type="password" name="password" id="passwordInput"
+              placeholder="Enter your password" style="padding-left:40px;padding-right:44px" required>
+            <button type="button" onclick="togglePassword()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gray-dark);cursor:pointer">
+              <i class="fas fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group" style="display:flex;align-items:center;gap:8px">
+          <input type="checkbox" id="remember" style="accent-color:var(--gold);width:16px;height:16px">
+          <label for="remember" style="font-size:0.88rem;color:var(--text-light);cursor:pointer">Remember me</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-bottom:16px">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+
+      <div style="position:relative;text-align:center;margin:20px 0">
+        <div style="height:1px;background:var(--gray-light)"></div>
+        <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--white);padding:0 12px;color:var(--gray-dark);font-size:0.82rem">or</span>
+      </div>
+
+      <p style="text-align:center;color:var(--text-light);font-size:0.9rem">
+        Don't have an account?
+        <a href="register.html" style="color:var(--gold);font-weight:600">Create Account</a>
+      </p>
+
+      <p style="text-align:center;margin-top:16px"><a href="index.html" style="color:var(--gray-dark);font-size:0.85rem"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/properties.js"></script>
+<script src="js/script.js"></script>
+<script src="js/auth.js"></script>
+<script>
+function togglePassword() {
+  const input = document.getElementById('passwordInput');
+  const icon  = document.getElementById('eyeIcon');
+  if (input.type === 'password') { input.type = 'text'; icon.classList.replace('fa-eye','fa-eye-slash'); }
+  else { input.type = 'password'; icon.classList.replace('fa-eye-slash','fa-eye'); }
+}
+</script>
+</body>
+</html>

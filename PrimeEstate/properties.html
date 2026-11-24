@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Properties – PrimeEstate Peshawar</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar solid" id="mainNavbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <div class="logo-icon">🏛️</div>
+      <div class="logo-text">
+        <span class="logo-name">PrimeEstate</span>
+        <span class="logo-tagline">Peshawar, Pakistan</span>
+      </div>
+    </a>
+    <nav class="navbar-nav">
+      <a href="index.html"       class="nav-link">Home</a>
+      <a href="about.html"       class="nav-link">About</a>
+      <div class="nav-dropdown">
+        <a href="properties.html" class="nav-link dropdown-toggle active">
+          Properties <i class="fas fa-chevron-down" style="font-size:0.65rem"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="properties.html"    class="dropdown-item"><i class="fas fa-th-large"></i> All Properties</a>
+          <a href="rent.html"          class="dropdown-item"><i class="fas fa-home"></i> For Rent</a>
+          <a href="sale.html"          class="dropdown-item"><i class="fas fa-tag"></i> For Sale</a>
+        </div>
+      </div>
+      <a href="agents.html"      class="nav-link">Agents</a>
+      <a href="services.html"    class="nav-link">Services</a>
+      <a href="contact.html"     class="nav-link">Contact</a>
+    </nav>
+    <div class="navbar-actions">
+      <span class="nav-phone"><i class="fas fa-phone"></i> +92 91 555 0000</span>
+      <span id="authNavItem"><a href="login.html" class="btn btn-sm btn-primary"><i class="fas fa-sign-in-alt"></i> Sign In</a></span>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <button id="mobileClose" style="position:absolute;top:28px;right:28px;font-size:1.8rem;color:white;background:none;border:none;cursor:pointer"><i class="fas fa-times"></i></button>
+  <a href="index.html"      class="nav-link">Home</a>
+  <a href="about.html"      class="nav-link">About</a>
+  <a href="properties.html" class="nav-link">All Properties</a>
+  <a href="rent.html"       class="nav-link">For Rent</a>
+  <a href="sale.html"       class="nav-link">For Sale</a>
+  <a href="agents.html"     class="nav-link">Agents</a>
+  <a href="services.html"   class="nav-link">Services</a>
+  <a href="contact.html"    class="nav-link">Contact</a>
+  <a href="login.html"      class="btn btn-primary" style="margin-top:16px">Sign In</a>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <h1 class="page-hero-title">All Properties</h1>
+    <p class="page-hero-subtitle">Browse our complete inventory of verified properties across Peshawar.</p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Properties</span>
+    </div>
+  </div>
+</section>
+
+<!-- Properties Section -->
+<section class="section-sm">
+  <div class="container">
+
+    <!-- Mobile Filter Toggle -->
+    <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+      <button id="filterToggle" class="btn btn-secondary btn-sm" style="display:none">
+        <i class="fas fa-filter"></i> Filters
+      </button>
+      <div style="flex:1;position:relative">
+        <i class="fas fa-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray-dark)"></i>
+        <input type="text" id="quickSearch" placeholder="Quick search properties…"
+          style="width:100%;padding:11px 14px 11px 40px;border:1.5px solid var(--gray-light);border-radius:var(--radius-sm);font-size:0.9rem;color:var(--text);background:var(--white);"
+          oninput="quickSearchHandler(this.value)">
+      </div>
+    </div>
+
+    <div class="properties-layout">
+
+      <!-- ── Filter Sidebar ── -->
+      <aside class="filter-sidebar">
+        <form id="filterForm">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--gray-light)">
+            <h3 class="filter-title" style="margin:0;border:none;padding:0">Filters</h3>
+            <button type="button" class="btn btn-sm" style="padding:6px 12px;font-size:0.78rem;background:rgba(201,168,76,0.1);color:var(--gold-dark)" onclick="clearAllFilters()">
+              Clear All
+            </button>
+          </div>
+
+          <!-- Location -->
+          <div class="filter-group">
+            <div class="filter-label"><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:6px"></i>Location</div>
+            <select name="location" class="form-control" style="margin-top:0">
+              <option value="all">All Locations</option>
+              <option value="Hayatabad">Hayatabad</option>
+              <option value="University Road">University Road</option>
+              <option value="Saddar">Saddar</option>
+              <option value="DHA Peshawar">DHA Peshawar</option>
+            </select>
+          </div>
+
+          <!-- Property Type -->
+          <div class="filter-group">
+            <div class="filter-label"><i class="fas fa-building" style="color:var(--gold);margin-right:6px"></i>Property Type</div>
+            <select name="type" class="form-control">
+              <option value="all">All Types</option>
+              <option value="Flat">Flat</option>
+              <option value="Apartment">Apartment</option>
+              <option value="House">House</option>
+              <option value="Studio">Studio</option>
+              <option value="Residential Plot">Residential Plot</option>
+              <option value="Commercial Property">Commercial Property</option>
+            </select>
+          </div>
+
+          <!-- Purpose -->
+          <div class="filter-group">
+            <div class="filter-label"><i class="fas fa-tag" style="color:var(--gold);margin-right:6px"></i>Purpose</div>
+            <select name="purpose" class="form-control">
+              <option value="all">Rent & Sale</option>
+              <option value="rent">For Rent</option>
+              <option value="sale">For Sale</option>
+            </select>
+          </div>
+
+          <!-- Bedrooms -->
+          <div class="filter-group">
+            <div class="filter-label"><i class="fas fa-bed" style="color:var(--gold);margin-right:6px"></i>Bedrooms</div>
+            <select name="bedrooms" class="form-control">
+              <option value="all">Any</option>
+              <option value="-1">Studio</option>
+              <option value="1">1 Bedroom</option>
+              <option value="2">2 Bedrooms</option>
+              <option value="3">3 Bedrooms</option>
+              <option value="4">4+ Bedrooms</option>
+            </select>
+          </div>
+
+          <!-- Availability -->
+          <div class="filter-group">
+            <div class="filter-label"><i class="fas fa-circle" style="color:var(--gold);margin-right:6px"></i>Availability</div>
+            <select name="status" class="form-control">
+              <option value="all">All</option>
+              <option value="Available">Available</option>
+              <option value="Rented">Rented</option>
+              <option value="Sold">Sold</option>
+            </select>
+          </div>
+
+          <!-- Price Range -->
+          <div class="filter-group">
+            <div class="filter-label"><i class="fas fa-rupee-sign" style="color:var(--gold);margin-right:6px"></i>Budget Range (PKR)</div>
+            <div class="price-inputs">
+              <input type="number" name="minPrice" placeholder="Min" style="padding:10px 12px;border:1.5px solid var(--gray-light);border-radius:var(--radius-sm);font-size:0.85rem;width:100%">
+              <input type="number" name="maxPrice" placeholder="Max" style="padding:10px 12px;border:1.5px solid var(--gray-light);border-radius:var(--radius-sm);font-size:0.85rem;width:100%">
+            </div>
+          </div>
+
+          <!-- Hidden query field -->
+          <input type="hidden" name="query" id="queryField">
+
+          <button type="button" class="btn btn-primary btn-block" onclick="applyFilters()">
+            <i class="fas fa-search"></i> Apply Filters
+          </button>
+        </form>
+      </aside>
+
+      <!-- ── Main Listings ── -->
+      <div class="properties-main">
+        <!-- Listing Header -->
+        <div class="listing-header">
+          <div id="resultCount" class="listing-count">Loading properties…</div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <select id="sortSelect" class="form-control" style="width:auto;padding:8px 36px 8px 12px;font-size:0.85rem">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="popular">Most Popular</option>
+            </select>
+            <div class="view-toggle">
+              <button class="view-btn active" data-view="grid" title="Grid View"><i class="fas fa-th-large"></i></button>
+              <button class="view-btn" data-view="list" title="List View"><i class="fas fa-list"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Properties Grid -->
+        <div class="properties-grid" id="propertiesGrid">
+          <!-- Rendered by JavaScript -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="navbar-logo" style="margin-bottom:16px">
+          <div class="logo-icon">🏛️</div>
+          <div class="logo-text"><span class="logo-name" style="color:var(--white)">PrimeEstate</span><span class="logo-tagline">Peshawar, Pakistan</span></div>
+        </div>
+        <p class="footer-desc">Peshawar's most trusted real estate platform connecting buyers, sellers, and tenants with premium properties.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"       class="footer-link"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"       class="footer-link"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="agents.html"      class="footer-link"><i class="fas fa-chevron-right"></i> Agents</a></li>
+          <li><a href="services.html"    class="footer-link"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="contact.html"     class="footer-link"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Properties</h4>
+        <ul class="footer-links">
+          <li><a href="rent.html" class="footer-link"><i class="fas fa-chevron-right"></i> For Rent</a></li>
+          <li><a href="sale.html" class="footer-link"><i class="fas fa-chevron-right"></i> For Sale</a></li>
+          <li><a href="properties.html?type=Apartment"  class="footer-link"><i class="fas fa-chevron-right"></i> Apartments</a></li>
+          <li><a href="properties.html?type=House"      class="footer-link"><i class="fas fa-chevron-right"></i> Houses</a></li>
+          <li><a href="properties.html?location=DHA+Peshawar" class="footer-link"><i class="fas fa-chevron-right"></i> DHA Peshawar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Contact</h4>
+        <div class="footer-contact-item"><i class="fas fa-phone-alt"></i> +92 91 555 0000</div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i> info@primeestate.pk</div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Phase 5, Hayatabad, Peshawar</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2024 <span>PrimeEstate</span>. All rights reserved.</p>
+      <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+
+<script src="js/properties.js"></script>
+<script src="js/script.js"></script>
+<script src="js/search.js"></script>
+<script src="js/auth.js"></script>
+<script>
+// Show mobile filter toggle on small screens
+if (window.innerWidth <= 768) {
+  document.getElementById('filterToggle').style.display = 'flex';
+}
+// Quick search updates the hidden query field and re-applies filters
+function quickSearchHandler(val) {
+  const qf = document.getElementById('queryField');
+  if (qf) qf.value = val;
+  applyFilters();
+}
+</script>
+</body>
+</html>

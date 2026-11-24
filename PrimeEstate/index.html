@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrimeEstate – Find Your Dream Property in Peshawar</title>
+    <meta
+      name="description"
+      content="PrimeEstate is Peshawar's premier real estate platform. Search flats, apartments, houses, and commercial properties for rent or sale in Hayatabad, DHA, University Road, and Saddar."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- ═══════════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════════ -->
+    <nav class="navbar transparent" id="mainNavbar">
+      <div class="navbar-inner">
+        <!-- Logo -->
+        <a href="index.html" class="navbar-logo">
+          <div class="logo-icon">🏛️</div>
+          <div class="logo-text">
+            <span class="logo-name">PrimeEstate</span>
+            <span class="logo-tagline">Peshawar, Pakistan</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="navbar-nav">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+
+          <!-- Properties Dropdown -->
+          <div class="nav-dropdown">
+            <a href="properties.html" class="nav-link dropdown-toggle">
+              Properties
+              <i class="fas fa-chevron-down" style="font-size: 0.65rem"></i>
+            </a>
+            <div class="dropdown-menu">
+              <a href="properties.html" class="dropdown-item"
+                ><i class="fas fa-th-large"></i> All Properties</a
+              >
+              <a href="rent.html" class="dropdown-item"
+                ><i class="fas fa-home"></i> For Rent</a
+              >
+              <a href="sale.html" class="dropdown-item"
+                ><i class="fas fa-tag"></i> For Sale</a
+              >
+              <a href="property-details.html?id=prop-001" class="dropdown-item"
+                ><i class="fas fa-star"></i> Featured</a
+              >
+            </div>
+          </div>
+
+          <a href="agents.html" class="nav-link">Agents</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="navbar-actions">
+          <span class="nav-phone"
+            ><i class="fas fa-phone"></i> +92 91 555 0000</span
+          >
+          <span id="authNavItem">
+            <a href="login.html" class="btn btn-sm btn-primary">
+              <i class="fas fa-sign-in-alt"></i> Sign In
+            </a>
+          </span>
+        </div>
+
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav" id="mobileNav">
+      <button
+        id="mobileClose"
+        style="
+          position: absolute;
+          top: 28px;
+          right: 28px;
+          font-size: 1.8rem;
+          color: white;
+          background: none;
+          border: none;
+          cursor: pointer;
+        "
+      >
+        <i class="fas fa-times"></i>
+      </button>
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="properties.html" class="nav-link">All Properties</a>
+      <a href="rent.html" class="nav-link">For Rent</a>
+      <a href="sale.html" class="nav-link">For Sale</a>
+      <a href="agents.html" class="nav-link">Agents</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="login.html" class="btn btn-primary" style="margin-top: 16px"
+        >Sign In</a
+      >
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════════════════ -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+
+      <div class="hero-content container">
+        <div class="hero-badge">
+          <i class="fas fa-map-marker-alt"></i> Peshawar's #1 Real Estate
+          Platform
+        </div>
+
+        <h1 class="hero-title reveal">
+          Find Your Perfect Place<br />to <span class="accent">Call Home.</span>
+        </h1>
+
+        <p class="hero-description reveal">
+          Discover premium flats, apartments, houses, and commercial spaces
+          across Peshawar. From Hayatabad to DHA — your dream property is one
+          search away.
+        </p>
+
+        <div class="hero-buttons reveal">
+          <a href="properties.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-search"></i> Browse Properties
+          </a>
+          <a href="contact.html" class="btn btn-outline-white btn-lg">
+            <i class="fas fa-phone"></i> Talk to an Agent
+          </a>
+        </div>
+
+        <!-- Hero Stats -->
+        <div class="hero-stats reveal">
+          <div class="hero-stat-item">
+            <div class="hero-stat-number">
+              <span data-counter="120">0</span>+
+            </div>
+            <div class="hero-stat-label">Properties Listed</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-number">
+              <span data-counter="450">0</span>+
+            </div>
+            <div class="hero-stat-label">Happy Clients</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-number"><span data-counter="8">0</span></div>
+            <div class="hero-stat-label">Years of Experience</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-number"><span data-counter="4">0</span></div>
+            <div class="hero-stat-label">Expert Agents</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     SMART SEARCH SECTION
+════════════════════════════════════════════════════════════ -->
+    <section class="search-section">
+      <div class="search-box">
+        <!-- Search Tabs -->
+        <div class="search-tabs">
+          <button class="search-tab active" data-purpose="rent">
+            For Rent
+          </button>
+          <button class="search-tab" data-purpose="sale">For Sale</button>
+          <button class="search-tab" data-purpose="all">All</button>
+        </div>
+
+        <form id="heroSearchForm" action="properties.html" method="get">
+          <input type="hidden" name="purpose" value="rent" />
+          <div class="search-fields">
+            <!-- Location -->
+            <div class="search-field">
+              <label><i class="fas fa-map-marker-alt"></i> Location</label>
+              <select name="location">
+                <option value="all">All Locations</option>
+                <option value="Hayatabad">Hayatabad</option>
+                <option value="University Road">University Road</option>
+                <option value="Saddar">Saddar</option>
+                <option value="DHA Peshawar">DHA Peshawar</option>
+              </select>
+            </div>
+
+            <!-- Property Type -->
+            <div class="search-field">
+              <label><i class="fas fa-building"></i> Property Type</label>
+              <select name="type">
+                <option value="all">All Types</option>
+                <option value="Flat">Flat</option>
+                <option value="Apartment">Apartment</option>
+                <option value="House">House</option>
+                <option value="Studio">Studio</option>
+                <option value="Residential Plot">Residential Plot</option>
+                <option value="Commercial Property">Commercial Property</option>
+              </select>
+            </div>
+
+            <!-- Bedrooms -->
+            <div class="search-field">
+              <label><i class="fas fa-bed"></i> Bedrooms</label>
+              <select name="bedrooms">
+                <option value="all">Any</option>
+                <option value="-1">Studio</option>
+                <option value="1">1 Bedroom</option>
+                <option value="2">2 Bedrooms</option>
+                <option value="3">3 Bedrooms</option>
+                <option value="4">4+ Bedrooms</option>
+              </select>
+            </div>
+
+            <!-- Budget -->
+            <div class="search-field">
+              <label><i class="fas fa-rupee-sign"></i> Max Budget (PKR)</label>
+              <input type="number" name="maxPrice" placeholder="e.g. 50000" />
+            </div>
+
+            <!-- Search Button -->
+            <div class="search-btn-wrap">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search"></i> Search
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     FEATURED PROPERTIES
+════════════════════════════════════════════════════════════ -->
+    <section class="section" style="background: var(--off-white)">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Top Picks</span>
+          <h2 class="section-title">Featured Properties</h2>
+          <div class="divider"></div>
+          <p class="section-subtitle">
+            Handpicked premium properties across Peshawar's most desirable
+            locations.
+          </p>
+        </div>
+
+        <!-- Properties Grid rendered by JS -->
+        <div class="properties-grid" id="featuredGrid">
+          <!-- Loaded by JavaScript -->
+        </div>
+
+        <div style="text-align: center; margin-top: 44px">
+          <a href="properties.html" class="btn btn-secondary btn-lg">
+            View All Properties <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     AVAILABLE APARTMENTS / RENT
+════════════════════════════════════════════════════════════ -->
+    <section class="section">
+      <div class="container">
+        <div
+          class="section-header"
+          style="
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+          "
+        >
+          <div>
+            <span class="section-label">Available Now</span>
+            <h2 class="section-title">Properties for Rent</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle">
+              Fully available rental properties ready for immediate occupancy.
+            </p>
+          </div>
+          <a href="rent.html" class="btn btn-outline"
+            >View All Rentals <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+
+        <div class="properties-grid" id="rentGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     PROPERTIES FOR SALE
+════════════════════════════════════════════════════════════ -->
+    <section class="section" style="background: var(--off-white)">
+      <div class="container">
+        <div
+          class="section-header"
+          style="
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+          "
+        >
+          <div>
+            <span class="section-label">Investment Ready</span>
+            <h2 class="section-title">Properties for Sale</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle">
+              Premium properties for purchase — from apartments to commercial
+              spaces.
+            </p>
+          </div>
+          <a href="sale.html" class="btn btn-outline"
+            >View All Sales <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+
+        <div class="properties-grid" id="saleGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     STATS COUNTER BAR
+════════════════════════════════════════════════════════════ -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-building"></i></div>
+            <div class="stat-number"><span data-counter="120">0</span>+</div>
+            <div class="stat-label">Total Listings</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-number"><span data-counter="85">0</span>+</div>
+            <div class="stat-label">Properties Sold</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-number"><span data-counter="450">0</span>+</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-award"></i></div>
+            <div class="stat-number"><span data-counter="8">0</span></div>
+            <div class="stat-label">Years in Business</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     WHY CHOOSE US
+════════════════════════════════════════════════════════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-label">Our Advantage</span>
+          <h2 class="section-title">Why Choose PrimeEstate?</h2>
+          <div class="divider centered"></div>
+          <p class="section-subtitle">
+            We combine local expertise with modern tools to deliver an
+            exceptional property experience.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3 class="feature-title">Verified Listings</h3>
+            <p class="feature-text">
+              Every property on our platform is personally verified by our team.
+              No fake listings, no surprises.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fas fa-tags"></i></div>
+            <h3 class="feature-title">Transparent Pricing</h3>
+            <p class="feature-text">
+              Each property shows its own individual rent and purchase price. No
+              hidden charges or last-minute surprises.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+            <h3 class="feature-title">Expert Agents</h3>
+            <p class="feature-text">
+              Our experienced agents know Peshawar's market inside out and are
+              dedicated to finding you the best deal.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+            <h3 class="feature-title">Quick Process</h3>
+            <p class="feature-text">
+              From inquiry to key handover — we streamline every step so you
+              move in faster with less paperwork.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">
+              <i class="fas fa-map-marked-alt"></i>
+            </div>
+            <h3 class="feature-title">Prime Locations</h3>
+            <p class="feature-text">
+              Properties in Hayatabad, DHA, University Road, Saddar, and all
+              major Peshawar localities.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fas fa-headset"></i></div>
+            <h3 class="feature-title">24/7 Support</h3>
+            <p class="feature-text">
+              Call, WhatsApp, or visit our office anytime. Our team is always
+              ready to assist you.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     OUR SERVICES
+════════════════════════════════════════════════════════════ -->
+    <section class="section" style="background: var(--off-white)">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-label">What We Offer</span>
+          <h2 class="section-title">Our Services</h2>
+          <div class="divider centered"></div>
+          <p class="section-subtitle">
+            Comprehensive real estate services tailored for buyers, sellers, and
+            investors.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-home"></i></div>
+            <h3 class="service-title">Property Rental</h3>
+            <p class="service-text">
+              We match tenants with the right properties and help landlords
+              secure reliable tenants quickly.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-handshake"></i></div>
+            <h3 class="service-title">Property Sales</h3>
+            <p class="service-text">
+              Expert guidance for buying and selling residential and commercial
+              real estate in Peshawar.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+            <h3 class="service-title">Investment Advisory</h3>
+            <p class="service-text">
+              Market analysis, ROI projections, and investment strategies for
+              first-time and seasoned investors.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-tools"></i></div>
+            <h3 class="service-title">Property Management</h3>
+            <p class="service-text">
+              We manage your property end-to-end — maintenance, rent collection,
+              and tenant relations.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-file-contract"></i></div>
+            <h3 class="service-title">Legal & Documentation</h3>
+            <p class="service-text">
+              We handle all paperwork, registry transfers, NOCs, and legal
+              documentation professionally.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-ruler-combined"></i>
+            </div>
+            <h3 class="service-title">Property Valuation</h3>
+            <p class="service-text">
+              Get an accurate, professional valuation of your property based on
+              current Peshawar market data.
+            </p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 44px">
+          <a href="services.html" class="btn btn-primary">
+            Learn More About Our Services <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     FEATURED AGENTS
+════════════════════════════════════════════════════════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-label">Meet the Team</span>
+          <h2 class="section-title">Our Expert Agents</h2>
+          <div class="divider centered"></div>
+          <p class="section-subtitle">
+            Dedicated professionals who know Peshawar's property market like the
+            back of their hand.
+          </p>
+        </div>
+
+        <div class="agents-grid" id="agentsGrid"></div>
+
+        <div style="text-align: center; margin-top: 44px">
+          <a href="agents.html" class="btn btn-secondary">
+            Meet All Agents <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════════════════════ -->
+    <section class="section testimonials-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-label" style="color: var(--gold)"
+            >Client Stories</span
+          >
+          <h2 class="section-title" style="color: var(--white)">
+            What Our Clients Say
+          </h2>
+          <div class="divider centered"></div>
+          <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.65)">
+            Real feedback from real clients who found their home through
+            PrimeEstate.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i> <i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">
+              "PrimeEstate helped me find a beautiful 2-bedroom apartment in
+              Hayatabad within just two weeks. The agent was professional,
+              transparent about pricing, and made the whole process smooth."
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+                alt="Usman Ali"
+                class="author-avatar"
+              />
+              <div>
+                <div class="author-name">Usman Ali</div>
+                <div class="author-title">Tenant – Hayatabad</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i> <i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">
+              "I sold my property through PrimeEstate and got a price beyond my
+              expectations. The team handled all the legal documentation
+              professionally. Highly recommended for sellers."
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80"
+                alt="Nadia Khan"
+                class="author-avatar"
+              />
+              <div>
+                <div class="author-name">Nadia Khan</div>
+                <div class="author-title">Property Seller – DHA</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i> <i class="fas fa-star"></i
+              ><i class="fas fa-star-half-alt"></i>
+            </div>
+            <p class="testimonial-text">
+              "As an investor, I appreciated their market knowledge and honest
+              advice. They helped me purchase a commercial property in DHA that
+              has already appreciated in value. Excellent service."
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80"
+                alt="Tariq Hussain"
+                class="author-avatar"
+              />
+              <div>
+                <div class="author-name">Tariq Hussain</div>
+                <div class="author-title">Investor – Peshawar</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     CTA BAND
+════════════════════════════════════════════════════════════ -->
+    <section class="cta-section">
+      <div class="container text-center">
+        <div class="cta-content">
+          <span class="section-label">Ready to Start?</span>
+          <h2 style="color: var(--white); margin-bottom: 16px">
+            Find Your Dream Property Today
+          </h2>
+          <div class="divider centered"></div>
+          <p
+            style="
+              color: rgba(255, 255, 255, 0.7);
+              max-width: 520px;
+              margin: 0 auto 36px;
+            "
+          >
+            Whether you're renting, buying, or investing — PrimeEstate has the
+            right property waiting for you.
+          </p>
+          <div class="hero-buttons" style="justify-content: center">
+            <a href="properties.html" class="btn btn-primary btn-lg">
+              <i class="fas fa-search"></i> Browse Properties
+            </a>
+            <a href="contact.html" class="btn btn-outline-white btn-lg">
+              <i class="fas fa-envelope"></i> Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     CONTACT SECTION
+════════════════════════════════════════════════════════════ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-label">Get In Touch</span>
+          <h2 class="section-title">Contact Us</h2>
+          <div class="divider centered"></div>
+          <p class="section-subtitle">
+            Have a question or ready to find your property? Our team is here to
+            help.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info -->
+          <div>
+            <div class="contact-info-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <div class="contact-label">Office Address</div>
+                <div class="contact-value">
+                  Phase 5, Hayatabad, Peshawar, KPK
+                </div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+              <div>
+                <div class="contact-label">Phone Number</div>
+                <div class="contact-value">+92 91 555 0000</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+              <div>
+                <div class="contact-label">WhatsApp</div>
+                <div class="contact-value">+92 300 555 1234</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value">info@primeestate.pk</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="contact-label">Office Hours</div>
+                <div class="contact-value">Mon–Sat: 9:00 AM – 7:00 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <form id="contactForm" class="reveal">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Your Name *</label>
+                <input
+                  class="form-control"
+                  type="text"
+                  name="name"
+                  placeholder="Ahmed Khan"
+                  required
+                />
+                <span class="form-error">Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number *</label>
+                <input
+                  class="form-control"
+                  type="tel"
+                  name="phone"
+                  placeholder="+92 300 1234567"
+                  required
+                />
+                <span class="form-error"
+                  >Please enter a valid phone number.</span
+                >
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input
+                class="form-control"
+                type="email"
+                name="email"
+                placeholder="ahmed@example.com"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject *</label>
+              <select class="form-control" name="subject" required>
+                <option value="">Select a subject</option>
+                <option>Looking to Rent</option>
+                <option>Looking to Buy</option>
+                <option>Property Valuation</option>
+                <option>Investment Inquiry</option>
+                <option>General Question</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Your Message *</label>
+              <textarea
+                class="form-control"
+                name="message"
+                rows="5"
+                placeholder="Tell us about the property you are looking for…"
+                required
+              ></textarea>
+              <span class="form-error">Please enter your message.</span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Brand -->
+          <div>
+            <div class="footer-brand navbar-logo" style="margin-bottom: 0">
+              <div class="logo-icon">🏛️</div>
+              <div class="logo-text">
+                <span class="logo-name" style="color: var(--white)"
+                  >PrimeEstate</span
+                >
+                <span class="logo-tagline">Peshawar, Pakistan</span>
+              </div>
+            </div>
+            <p class="footer-desc">
+              Peshawar's most trusted real estate platform. We connect buyers,
+              sellers, and tenants with premium properties across the city.
+            </p>
+            <div class="footer-socials">
+              <a href="#" class="footer-social"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="footer-social"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="footer-social"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="footer-social"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+              <a href="#" class="footer-social"
+                ><i class="fab fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="index.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> Home</a
+                >
+              </li>
+              <li>
+                <a href="about.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> About Us</a
+                >
+              </li>
+              <li>
+                <a href="properties.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> Properties</a
+                >
+              </li>
+              <li>
+                <a href="agents.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> Our Agents</a
+                >
+              </li>
+              <li>
+                <a href="services.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> Services</a
+                >
+              </li>
+              <li>
+                <a href="contact.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Properties -->
+          <div>
+            <h4 class="footer-heading">Properties</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="rent.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> For Rent</a
+                >
+              </li>
+              <li>
+                <a href="sale.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> For Sale</a
+                >
+              </li>
+              <li>
+                <a href="properties.html?type=Apartment" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> Apartments</a
+                >
+              </li>
+              <li>
+                <a href="properties.html?type=House" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> Houses</a
+                >
+              </li>
+              <li>
+                <a
+                  href="properties.html?type=Commercial+Property"
+                  class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> Commercial</a
+                >
+              </li>
+              <li>
+                <a
+                  href="properties.html?location=DHA+Peshawar"
+                  class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> DHA Peshawar</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <h4 class="footer-heading">Contact Us</h4>
+            <div class="footer-contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              Phase 5, Hayatabad, Peshawar, KPK, Pakistan
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-phone-alt"></i>
+              +92 91 555 0000
+            </div>
+            <div class="footer-contact-item">
+              <i class="fab fa-whatsapp"></i>
+              +92 300 555 1234
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-envelope"></i>
+              info@primeestate.pk
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-clock"></i>
+              Mon–Sat: 9:00 AM – 7:00 PM
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            &copy; 2024 <span>PrimeEstate</span>. All rights reserved. | Built
+            with ❤️ for Peshawar.
+          </p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Sitemap</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ── Scripts ── -->
+    <script src="js/properties.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      /**
+       * Homepage-specific JavaScript
+       * Loads featured properties, rental listings, sale listings, and agents.
+       */
+      document.addEventListener("DOMContentLoaded", function () {
+        // ── Featured Properties (up to 6) ──
+        const featured = getProperties()
+          .filter((p) => p.featured)
+          .slice(0, 6);
+        renderProperties(featured, document.getElementById("featuredGrid"));
+
+        // ── For Rent (available rent properties, up to 3) ──
+        const rentProps = filterProperties({
+          purpose: "rent",
+          status: "Available",
+        }).slice(0, 3);
+        renderProperties(rentProps, document.getElementById("rentGrid"));
+
+        // ── For Sale (available sale properties, up to 3) ──
+        const saleProps = filterProperties({
+          purpose: "sale",
+          status: "Available",
+        }).slice(0, 3);
+        renderProperties(saleProps, document.getElementById("saleGrid"));
+
+        // ── Agents Grid ──
+        renderAgents(document.getElementById("agentsGrid"));
+
+        // ── Contact Form ──
+        const contactForm = document.getElementById("contactForm");
+        if (contactForm) {
+          contactForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!validateForm(this)) return;
+            showToast("Thank you! We will contact you shortly.", "success");
+            this.reset();
+          });
+        }
+      });
+
+      /** Render all agents into a container */
+      function renderAgents(container) {
+        if (!container) return;
+        const agents = getAgents();
+        container.innerHTML = agents
+          .map(
+            (agent) => `
+    <div class="agent-card">
+      <div class="agent-image-wrap">
+        <img src="${agent.image}" alt="${agent.name}" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80'">
+        <div class="agent-overlay">
+          <div class="agent-socials">
+            <a href="tel:${agent.phone}" class="agent-social"><i class="fas fa-phone"></i></a>
+            <a href="https://wa.me/${agent.whatsapp}" target="_blank" class="agent-social"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:${agent.email}" class="agent-social"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="agent-info">
+        <h3 class="agent-name">${agent.name}</h3>
+        <div class="agent-role">${agent.role}</div>
+        <div class="agent-phone"><i class="fas fa-phone" style="color:var(--gold);font-size:0.75rem;margin-right:4px"></i> ${agent.phone}</div>
+        <div class="agent-properties">${agent.properties} Active Listings · ${agent.experience} Exp.</div>
+      </div>
+    </div>
+  `,
+          )
+          .join("");
+      }
+    </script>
+  </body>
+</html>

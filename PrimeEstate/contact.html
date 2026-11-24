@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us – PrimeEstate Peshawar</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <nav class="navbar solid" id="mainNavbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo"
+          ><div class="logo-icon">🏛️</div>
+          <div class="logo-text">
+            <span class="logo-name">PrimeEstate</span
+            ><span class="logo-tagline">Peshawar, Pakistan</span>
+          </div></a
+        >
+        <nav class="navbar-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="properties.html" class="nav-link">Properties</a>
+          <a href="agents.html" class="nav-link">Agents</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="contact.html" class="nav-link active">Contact</a>
+        </nav>
+        <div class="navbar-actions">
+          <span class="nav-phone"
+            ><i class="fas fa-phone"></i> +92 3345284317</span
+          >
+          <span id="authNavItem"
+            ><a href="login.html" class="btn btn-sm btn-primary"
+              ><i class="fas fa-sign-in-alt"></i> Sign In</a
+            ></span
+          >
+        </div>
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+      <button
+        id="mobileClose"
+        style="
+          position: absolute;
+          top: 28px;
+          right: 28px;
+          font-size: 1.8rem;
+          color: white;
+          background: none;
+          border: none;
+          cursor: pointer;
+        "
+      >
+        <i class="fas fa-times"></i>
+      </button>
+      <a href="index.html" class="nav-link">Home</a
+      ><a href="properties.html" class="nav-link">Properties</a
+      ><a href="agents.html" class="nav-link">Agents</a
+      ><a href="contact.html" class="nav-link">Contact</a>
+    </div>
+
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <span class="section-label" style="margin-bottom: 12px"
+          >Get In Touch</span
+        >
+        <h1 class="page-hero-title">Contact PrimeEstate</h1>
+        <p class="page-hero-subtitle">
+          We're here to help you find the perfect property. Reach out today.
+        </p>
+        <div class="breadcrumb">
+          <a href="index.html">Home</a><span class="breadcrumb-sep">/</span
+          ><span>Contact</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section
+      style="
+        background: var(--navy);
+        padding: 0;
+        position: relative;
+        z-index: 5;
+      "
+    >
+      <div class="container" style="padding-top: 0; padding-bottom: 0">
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0;
+            transform: translateY(-50px);
+          "
+        >
+          <div
+            style="
+              background: var(--white);
+              padding: 28px 24px;
+              text-align: center;
+              border-right: 1px solid var(--gray-light);
+              box-shadow: var(--shadow-md);
+              border-radius: var(--radius-md) 0 0 var(--radius-md);
+            "
+          >
+            <div
+              style="
+                width: 52px;
+                height: 52px;
+                background: linear-gradient(
+                  135deg,
+                  var(--navy),
+                  var(--navy-mid)
+                );
+                border-radius: var(--radius-sm);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 14px;
+                font-size: 1.2rem;
+                color: var(--gold);
+              "
+            >
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div
+              style="
+                font-size: 0.75rem;
+                color: var(--gray-dark);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 4px;
+              "
+            >
+              Phone
+            </div>
+            <div style="font-weight: 700; color: var(--navy)">
+              +92 3345284317
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--white);
+              padding: 28px 24px;
+              text-align: center;
+              border-right: 1px solid var(--gray-light);
+              box-shadow: var(--shadow-md);
+            "
+          >
+            <div
+              style="
+                width: 52px;
+                height: 52px;
+                background: linear-gradient(135deg, #25d366, #128c7e);
+                border-radius: var(--radius-sm);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 14px;
+                font-size: 1.2rem;
+                color: var(--white);
+              "
+            >
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <div
+              style="
+                font-size: 0.75rem;
+                color: var(--gray-dark);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 4px;
+              "
+            >
+              WhatsApp
+            </div>
+            <div style="font-weight: 700; color: var(--navy)">
+              +92 3169546991
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--white);
+              padding: 28px 24px;
+              text-align: center;
+              border-right: 1px solid var(--gray-light);
+              box-shadow: var(--shadow-md);
+            "
+          >
+            <div
+              style="
+                width: 52px;
+                height: 52px;
+                background: linear-gradient(
+                  135deg,
+                  var(--gold),
+                  var(--gold-dark)
+                );
+                border-radius: var(--radius-sm);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 14px;
+                font-size: 1.2rem;
+                color: var(--navy);
+              "
+            >
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div
+              style="
+                font-size: 0.75rem;
+                color: var(--gray-dark);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 4px;
+              "
+            >
+              Email
+            </div>
+            <div style="font-weight: 700; color: var(--navy)">
+              faizfaizan5454@gmail.com
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--white);
+              padding: 28px 24px;
+              text-align: center;
+              box-shadow: var(--shadow-md);
+              border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            "
+          >
+            <div
+              style="
+                width: 52px;
+                height: 52px;
+                background: linear-gradient(135deg, #dc3545, #c0392b);
+                border-radius: var(--radius-sm);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 14px;
+                font-size: 1.2rem;
+                color: var(--white);
+              "
+            >
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div
+              style="
+                font-size: 0.75rem;
+                color: var(--gray-dark);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 4px;
+              "
+            >
+              Address
+            </div>
+            <div
+              style="font-weight: 700; color: var(--navy); font-size: 0.9rem"
+            >
+              Phase 5, Hayatabad, Peshawar
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form + Info -->
+    <section class="section" style="padding-top: 30px">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Left Info -->
+          <div>
+            <span class="section-label">Our Office</span>
+            <h2 class="section-title">Let's Talk Property</h2>
+            <div class="divider"></div>
+            <p
+              style="
+                color: var(--text-light);
+                line-height: 1.8;
+                margin-bottom: 28px;
+              "
+            >
+              Whether you're looking to rent, buy, sell, or invest in Peshawar's
+              real estate market, our expert team is here to guide you every
+              step of the way. Contact us or visit our office in Hayatabad.
+            </p>
+
+            <div class="contact-info-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <div class="contact-label">Office Address</div>
+                <div class="contact-value">
+                  Phase 5, Hayatabad, Peshawar, Khyber Pakhtunkhwa, Pakistan
+                </div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+              <div>
+                <div class="contact-label">CEO Faiz</div>
+                <div class="contact-value">+92 3345284317</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+              <div>
+                <div class="contact-label">WhatsApp</div>
+                <div class="contact-value">+92 3169546991</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value">faizfaizan5454@gmail.com</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="contact-label">Office Hours</div>
+                <div class="contact-value">
+                  Monday to Saturday: 9:00 AM – 7:00 PM<br />Sunday: Closed
+                </div>
+              </div>
+            </div>
+
+            <!-- Map -->
+            <div class="map-wrap" style="height: 250px; margin-top: 28px">
+              <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <p style="color: var(--gray-dark); font-size: 0.9rem">
+                  Phase 5, Hayatabad, Peshawar<br /><a
+                    href="https://maps.google.com?q=Hayatabad+Phase+5+Peshawar"
+                    target="_blank"
+                    style="color: var(--gold)"
+                    >Open in Google Maps</a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div>
+            <div
+              style="
+                background: var(--white);
+                border-radius: var(--radius-md);
+                box-shadow: var(--shadow-md);
+                padding: 36px;
+              "
+            >
+              <h3
+                style="
+                  font-family: var(--font-heading);
+                  font-size: 1.4rem;
+                  color: var(--navy);
+                  margin-bottom: 6px;
+                "
+              >
+                Send a Message
+              </h3>
+              <p
+                style="
+                  color: var(--text-light);
+                  font-size: 0.88rem;
+                  margin-bottom: 24px;
+                "
+              >
+                We respond to every message within 2 hours during business
+                hours.
+              </p>
+
+              <form id="contactForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Full Name *</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      name="name"
+                      placeholder="Faiz Muhammad"
+                      required
+                    />
+                    <span class="form-error">Please enter your name.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Phone Number *</label>
+                    <input
+                      class="form-control"
+                      type="tel"
+                      name="phone"
+                      placeholder="+92 3345284317"
+                      required
+                    />
+                    <span class="form-error"
+                      >Please enter a valid phone number.</span
+                    >
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input
+                    class="form-control"
+                    type="email"
+                    name="email"
+                    placeholder="faizfaizan5454@example.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">I'm Interested In *</label>
+                  <select class="form-control" name="subject" required>
+                    <option value="">Select a topic</option>
+                    <option>Renting a Property</option>
+                    <option>Buying a Property</option>
+                    <option>Selling My Property</option>
+                    <option>Investment Inquiry</option>
+                    <option>Property Valuation</option>
+                    <option>General Question</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Your Budget (PKR)</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    name="budget"
+                    placeholder="e.g. Rs. 50,000/month or Rs. 75 Lac"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Your Message *</label>
+                  <textarea
+                    class="form-control"
+                    name="message"
+                    rows="5"
+                    placeholder="Tell us what you're looking for — location, bedrooms, budget…"
+                    required
+                  ></textarea>
+                  <span class="form-error">Please enter your message.</span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                  <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="navbar-logo" style="margin-bottom: 16px">
+              <div class="logo-icon">🏛️</div>
+              <div class="logo-text">
+                <span class="logo-name" style="color: var(--white)"
+                  >PrimeEstate</span
+                ><span class="logo-tagline">Peshawar, Pakistan</span>
+              </div>
+            </div>
+            <p class="footer-desc">
+              Peshawar's most trusted real estate platform.
+            </p>
+            <div class="footer-socials">
+              <a href="#" class="footer-social"
+                ><i class="fab fa-facebook-f"></i></a
+              ><a href="#" class="footer-social"
+                ><i class="fab fa-instagram"></i></a
+              ><a href="#" class="footer-social"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="index.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> Home</a
+                >
+              </li>
+              <li>
+                <a href="about.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> About Us</a
+                >
+              </li>
+              <li>
+                <a href="properties.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> Properties</a
+                >
+              </li>
+              <li>
+                <a href="agents.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> Agents</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Properties</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="rent.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> For Rent</a
+                >
+              </li>
+              <li>
+                <a href="sale.html" class="footer-link"
+                  ><i class="fas fa-chevron-right"></i> For Sale</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Contact</h4>
+            <div class="footer-contact-item">
+              <i class="fas fa-phone-alt"></i> +92 91 555 0000
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-envelope"></i> info@primeestate.pk
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-map-marker-alt"></i> Phase 5, Hayatabad, Peshawar
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            &copy; 2024 <span>PrimeEstate</span>. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <button class="scroll-top" id="scrollTop">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+    <script src="js/properties.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("contactForm");
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!validateForm(this)) return;
+            showToast(
+              "Thank you! We will get back to you within 2 hours.",
+              "success",
+            );
+            this.reset();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
